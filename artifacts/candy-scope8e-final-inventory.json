@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "mode": "readiness-evidence-only",
+  "repository": "TharunSwaminathan/hypergraph-converter-v7.3.14",
+  "worktree": "C:\\Users\\tharu\\OneDrive\\Documents\\Candi\\hypergraph-converter-v7.3.15-scope8e-readiness",
+  "branch": "candy-integration-scope8e-readiness",
+  "head": "6d8e73db142eec249aa9a1cbabc70ffb11be30d0",
+  "tree": "6758fb88dbdc63dd378a337011e5d8b84c1cd3d2",
+  "localMain": "6d8e73db142eec249aa9a1cbabc70ffb11be30d0",
+  "originTrackingMain": "6d8e73db142eec249aa9a1cbabc70ffb11be30d0",
+  "liveMain": "6d8e73db142eec249aa9a1cbabc70ffb11be30d0",
+  "qualifiedTag": {
+    "ref": "refs/tags/candy-integration-scope8d-history-search-qualified",
+    "object": "c443788a6a119860ee7131adf434a09e3fa55adc",
+    "peeled": "6d8e73db142eec249aa9a1cbabc70ffb11be30d0"
+  },
+  "proposedImplementationBoundary": [
+    {
+      "operation": "modify",
+      "path": "src/components/AnalysisHistoryPanel.jsx"
+    },
+    {
+      "operation": "modify",
+      "path": "src/components/AnalysisHistoryPanel.css"
+    },
+    {
+      "operation": "add",
+      "path": "src/components/AnalysisHistoryComparison.jsx"
+    },
+    {
+      "operation": "add",
+      "path": "tests/candy-scope8e-history-comparison.test.mjs"
+    },
+    {
+      "operation": "add",
+      "path": "docs/CANDY_SCOPE8E_HISTORY_COMPARISON.md"
+    }
+  ],
+  "canonicalArtifactCount": 7,
+  "canonicalFilesExcludingThisInventory": [
+    {
+      "path": "artifacts/candy-scope8e-current-state.md",
+      "bytes": 3918,
+      "sha256": "de3992ecc00762f55f23bd8bd0310f6ea32a339564b1300923a3362622e3aed3"
+    },
+    {
+      "path": "artifacts/candy-scope8e-gap-register.json",
+      "bytes": 6839,
+      "sha256": "cbf070dc474c3496d13afefd109f4b9a41f29551ca6b33337fb1c260505de295"
+    },
+    {
+      "path": "artifacts/candy-scope8e-proposed-scope.md",
+      "bytes": 5270,
+      "sha256": "abd8cd45a79c841bffda107600155d24fe54981ed49f8e2ab828d581b6f37217"
+    },
+    {
+      "path": "artifacts/candy-scope8e-qualification-plan.md",
+      "bytes": 3384,
+      "sha256": "9ac5dccc9df20a29b548a9068af5aed9f18a97c7c3fb8ae216a85436200301c5"
+    },
+    {
+      "path": "artifacts/candy-scope8e-readiness-audit.md",
+      "bytes": 4723,
+      "sha256": "53b1a966668254889767c84bfbeac715e442b060673971b4873cb6fd16aea932"
+    },
+    {
+      "path": "artifacts/candy-scope8e-threat-model.md",
+      "bytes": 5516,
+      "sha256": "459259569e6f3ff2798fe3a982c109cf0252f6b3e69c2d776d60bfa223080267"
+    }
+  ],
+  "supplementalPreservedFiles": [
+    {
+      "path": "artifacts/candy-scope8e-readiness-inventory.json",
+      "bytes": 4585,
+      "sha256": "18d123a9cb474d9a10a7a5b814a3b9f5f71017dea263f92aa7fe78452f99d92a"
+    },
+    {
+      "path": "artifacts/candy-scope8e-readiness-report.md",
+      "bytes": 7758,
+      "sha256": "4c3c8ce3b75519ef1a0f51ca406c3a4e86014de8376b4c11de922a127b427ee4"
+    }
+  ],
+  "originalEvidenceVerification": {
+    "companionReceiptsMatchPriorInventory": true,
+    "priorInventoryPhysicalReceiptBasis": "Pre-write physical receipt. The prior inventory records only its companion hashes."
+  },
+  "detachedSelfReceipt": {
+    "path": "artifacts/candy-scope8e-final-inventory.sha256",
+    "subject": "artifacts/candy-scope8e-final-inventory.json",
+    "algorithm": "SHA-256",
+    "format": "One sha256sum line with basename, resolved from artifacts/.",
+    "line": "<64 lowercase hex digits>  candy-scope8e-final-inventory.json"
+  },
+  "protectedStateReceipt": {
+    "localRefsSha256": "61fd29787a95cdf0e30d52229fc146c13282f1efd269489870e2e363249fd7c2",
+    "localTagCount": 45,
+    "liveProtectedRefsSha256": "9ea8782349ccf21d78458edac90a42b484c38a22cef5ed0fd104a6fe34efc179",
+    "liveProtectedRefCount": 75,
+    "liveScope8EBranchPresent": false,
+    "trackedInventorySha256": "d197af40ea4040987fa63b4e98d0cae7874461cfd0d20bd9916c1d5cc976aaef",
+    "trackedFileCount": 1448,
+    "indexSha256": "b79d96b82ccf1a418e4b38a42021bdbbc41a77eac22038a2383fe850a63b6613",
+    "indexMtimeNs": "1795115850372040300",
+    "failedScope8BAncestor": "2d5ae411dfe3dcff73dde18ab0197d22b8cf2fe6",
+    "normalization": {
+      "localRefsSha256": "Raw git for-each-ref output with objectname, tab, refname",
+      "liveProtectedRefsSha256": "Sorted git ls-remote lines for main, 8D feature, 8D readiness, 8E readiness and all tags; each terminated by LF",
+      "trackedInventorySha256": "Raw git ls-files --stage -z output",
+      "indexSha256": "Raw readiness worktree index bytes"
+    },
+    "checkedBeforeWritesAndAfterCompanionWrites": true,
+    "initialStatus": [
+      "?? artifacts/candy-scope8e-qualification-plan.md",
+      "?? artifacts/candy-scope8e-readiness-inventory.json",
+      "?? artifacts/candy-scope8e-readiness-report.md"
+    ],
+    "expectedFinalStatus": [
+      "?? artifacts/candy-scope8e-current-state.md",
+      "?? artifacts/candy-scope8e-final-inventory.json",
+      "?? artifacts/candy-scope8e-final-inventory.sha256",
+      "?? artifacts/candy-scope8e-gap-register.json",
+      "?? artifacts/candy-scope8e-proposed-scope.md",
+      "?? artifacts/candy-scope8e-qualification-plan.md",
+      "?? artifacts/candy-scope8e-readiness-audit.md",
+      "?? artifacts/candy-scope8e-readiness-inventory.json",
+      "?? artifacts/candy-scope8e-readiness-report.md",
+      "?? artifacts/candy-scope8e-threat-model.md"
+    ],
+    "trackedDiffEmpty": true,
+    "stagedDiffEmpty": true,
+    "diffCheckPassed": true,
+    "originalWorktreeScope6D6EData": "No filesystem operations targeted the original worktree or its untracked data."
+  },
+  "runtimeQualification": {
+    "performed": false,
+    "browser": false,
+    "ollamaProbe": false,
+    "ollamaServiceActions": "none",
+    "liveCuda": false,
+    "automatedSecuritySeal": "NOT RUN / NOT CLAIMED"
+  },
+  "remainingForFreezeReview": [
+    "Clear both choices on any change to the eligible visible identity set. An identical set preserves choices even if the filter text changes.",
+    "Approve the documented last-known snapshot limit. Immediate cross-tab revocation is deferred.",
+    "Concrete copy and control layout remain open within the accessibility and lifecycle requirements."
+  ],
+  "verdict": "READY TO FREEZE SCOPE 8E IMPLEMENTATION CONTRACT"
+}

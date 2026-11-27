@@ -1,0 +1,19 @@
+# Scope 8E current state at qualified Scope 8D
+
+Static source observations apply to `6d8e73db142eec249aa9a1cbabc70ffb11be30d0`. The baseline already provides project-scoped history and provenance. Scope 8D readiness deferred result comparison as F-03 pending comparable shapes and input/provenance semantics. [Scope 8D gap register, frozen revision](https://github.com/TharunSwaminathan/hypergraph-converter-v7.3.14/blob/f7260d5cc563be764daaddc2b4697a38139e7d8e/artifacts/candy-scope8d-gap-register.json)
+
+| Source | Observation relevant to the contract |
+|---|---|
+| `src/components/WorkspaceExperience.jsx:88` and `src/persistence/workspaceResumeCoordinator.js:71` | The mounted workspace scene is keyed by active workspace identity and receives that session plus a foreign-change indicator. The history panel wrapper also keys its inner subtree to the supplied history project ID at `src/components/AnalysisHistoryPanel.jsx:17–22`. |
+| `src/persistence/projectStore.js:243–255` and `src/persistence/analysisHistoryCoordinator.js:10–17` | The project-scoped read validates the manifest and history envelope, rejects deleted owners and invalid revisions, and emits ready records after the coordinator checks whether the owner is still current. |
+| `src/persistence/analysisHistorySchema.js:14,72–104` | Schema 1 binds record identity to the project, validates completion, provenance, history digests and payload shape, and checks CPU Degree Distribution summary and arrays. `totalVertices` is a nonnegative safe integer. `min`, `max` and `avg` are nonnegative finite numbers. |
+| `src/algorithms/degreeDistribution.js:5–22,38–45` | Degree counts containing hyperedges. The local computation records an average rounded to two decimal places as a number. Empty inputs record zero for the summary. Comparison can display the stored scalar directly, including any valid precision supplied by an imported record. |
+| `src/persistence/analysisHistoryPortability.js:36–45,83–95` and `src/persistence/analysisHistorySchema.js:126–136` | Standalone import validates against the source identity, then rebases to the target project with new local IDs and Imported provenance. The history-only confirmation documents an unverified origin and an explicit Resume step at `src/components/WorkspaceExperience.jsx:76–78`. |
+| `src/components/AnalysisHistoryPanel.jsx:8–36,109–121` | The panel filters supplied rows by query, backend and provenance and maintains one inspected record ID. Inspection shows recorded metadata and outcomes. The existing rerun and destructive controls are separate explicit actions. |
+| `src/components/AnalysisHistoryPanel.jsx:55–63,117–121`, `src/persistence/projectSession.js:43–66` and `src/App.jsx:3824–3831` | Destructive history actions use dedicated confirmation and revision-bound, single-use review. Rerun checks current input and, where applicable, fresh Runtime availability. Stored history alone contributes no such authority. |
+
+## What a foreign-tab notification changes
+
+At `src/persistence/workspaceResumeCoordinator.js:51–58,101–106`, a relevant notification marks the active workspace stale and refreshes a separate history summary. The refresh emits a count or error for the reviewed project. It does not replace the panel's record list.
+
+At `src/App.jsx:3753,5587`, the stale indicator flows to `useAnalysisHistory`, while the panel receives the hook result. At `src/persistence/useAnalysisHistory.js:4–14`, the hook updates its owner guard and subscribes to its own coordinator. A foreign-change notification alone does not make that coordinator fetch fresh panel rows or necessarily move the panel status away from ready. A ready panel can therefore retain its last supplied records while the workspace already displays a stale warning. The future comparison must honor the supplied snapshot and preserve that warning and its existing controls.

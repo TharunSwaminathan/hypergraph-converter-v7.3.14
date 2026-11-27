@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "mode": "readiness-evidence-only",
+  "baseline": "6d8e73db142eec249aa9a1cbabc70ffb11be30d0",
+  "scopeBlocked": false,
+  "findings": [
+    {
+      "id": "G01",
+      "classification": "mitigated by existing behavior",
+      "topic": "Malicious imported evidence and rebasing",
+      "disposition": "The portable validator binds records to the source project and import reseals them as Imported with target ownership and new local IDs. A self-consistent file is still an unverified execution claim.",
+      "source": [
+        "src/persistence/analysisHistoryPortability.js:36–45,83–95",
+        "src/persistence/analysisHistorySchema.js:72–104,126–136"
+      ],
+      "plannedAcceptance": "Import into a fresh history-only project and verify origin labeling, new local identity, preview state and no access from the source or another project."
+    },
+    {
+      "id": "G02",
+      "classification": "proposed mitigation",
+      "topic": "Cross-project exposure and hash/ID substitution",
+      "disposition": "Eligibility uses active-owner equality and full (recordId, sha256) membership in supplied validated records and visible rows. Require distinct record IDs.",
+      "source": [
+        "src/persistence/projectStore.js:243–255",
+        "src/components/AnalysisHistoryPanel.jsx:17–36"
+      ],
+      "plannedAcceptance": "Switch A/B/A and inject a cross-project row, a stale visible tuple, a duplicate ID and a changed digest under the same ID."
+    },
+    {
+      "id": "G03",
+      "classification": "proposed mitigation",
+      "topic": "Malformed scalars and integrity versus authenticity",
+      "disposition": "Validate finite nonnegative min, max and avg and safe nonnegative integer totalVertices. Display recorded values unchanged. Treat input hash equality as a relationship between recorded digests only.",
+      "source": [
+        "src/persistence/analysisHistorySchema.js:14,74–95",
+        "src/algorithms/degreeDistribution.js:38–45"
+      ],
+      "plannedAcceptance": "Cover zero, higher precision, wrong types, non-finite values, negative values, matching and differing digests, missing hash and imported execution claims."
+    },
+    {
+      "id": "G04",
+      "classification": "confirmed",
+      "topic": "Concurrent tab and last-known ready snapshots",
+      "disposition": "The foreign-change path refreshes summary metadata and sets a stale indicator. The mounted panel can retain prior ready records, including a record deleted elsewhere.",
+      "source": [
+        "src/persistence/workspaceResumeCoordinator.js:51–58,101–106",
+        "src/persistence/useAnalysisHistory.js:4–14",
+        "src/App.jsx:3753,5587"
+      ],
+      "plannedAcceptance": "In two same-origin tabs, record mutation in B, the existing stale state in A and the actual delivery or remount that replaces A's rows. The labeled old ready snapshot may be visible until then."
+    },
+    {
+      "id": "G05",
+      "classification": "proposed mitigation",
+      "topic": "Deletion, eviction, clear, filter changes and non-ready state",
+      "disposition": "Invalidate both choices synchronously from current inputs on an eligible visible ID/digest set change, owner change, remount or loss of ready status. Separate inspection state. No automatic reselection.",
+      "source": [
+        "src/components/AnalysisHistoryPanel.jsx:17–36",
+        "src/persistence/analysisHistoryCoordinator.js:10–17,52–57"
+      ],
+      "plannedAcceptance": "Cover local and cross-tab deletion, eviction, clear, filters that change or preserve the eligible set, storage error and recovery, remount and reappearance without a fresh choice."
+    },
+    {
+      "id": "G06",
+      "classification": "proposed mitigation",
+      "topic": "DOM text safety, keyboard and focus",
+      "disposition": "Use text-only values, distinct selection names and an announced invalidation. Preserve focus while the focused control survives, with a fallback when it disappears.",
+      "source": [
+        "src/components/AnalysisHistoryPanel.jsx:109–116"
+      ],
+      "plannedAcceptance": "Check text handling with synthetic display inputs, keyboard order, accessible semantics and focus, narrow viewport and real 200% Chrome zoom."
+    },
+    {
+      "id": "G07",
+      "classification": "mitigated by existing behavior",
+      "topic": "Existing action authority and stale-tab write rejection",
+      "disposition": "Existing destructive review binds category, command, owner and current revision, with one-time consumption and durable CAS. Rerun separately revalidates input and native prerequisites.",
+      "source": [
+        "src/components/AnalysisHistoryPanel.jsx:55–63,117–121",
+        "src/persistence/projectSession.js:43–66",
+        "src/App.jsx:3824–3831"
+      ],
+      "plannedAcceptance": "Revalidate explicit confirmation and stale destructive rejection. Use explicit authorized actions as positive instrumentation controls."
+    },
+    {
+      "id": "G08",
+      "classification": "proposed mitigation",
+      "topic": "Execution, storage, network and model-context isolation",
+      "disposition": "Limit comparison to data-only inputs and component-local state. Preserve settings, retained memory, Assistant request context and execution authority.",
+      "source": [
+        "src/App.jsx:5587",
+        "candy-scope8e-proposed-scope.md"
+      ],
+      "plannedAcceptance": "Observe zero passive storage writes, network calls, execution or authority calls, and unchanged model/Assistant state. Qualify an explicit real model positive control separately if required."
+    },
+    {
+      "id": "G09",
+      "classification": "deferred",
+      "topic": "Immediate cross-tab display revocation",
+      "disposition": "A new guarantee before current panel props are delivered would require separate freshness and path-boundary review. The authorized semantics explicitly accept a labeled last-known ready snapshot.",
+      "source": [
+        "candy-scope8e-current-state.md",
+        "candy-scope8e-proposed-scope.md"
+      ],
+      "plannedAcceptance": "Review separately only if a future contract requires immediate revocation without refreshed inputs."
+    },
+    {
+      "id": "G10",
+      "classification": "unverified",
+      "topic": "Future qualification results",
+      "disposition": "The comparison has not been implemented. Code review of the baseline does not qualify future component behavior or promotion.",
+      "source": [
+        "candy-scope8e-qualification-plan.md",
+        "candy-scope8e-readiness-audit.md"
+      ],
+      "plannedAcceptance": "Complete the planned implementation tests, browser and accessibility checks, clean source and extraction gates, exact-SHA CI and package gates, protected history and post-promotion CI when authorized."
+    }
+  ]
+}
