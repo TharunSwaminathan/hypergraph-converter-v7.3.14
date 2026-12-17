@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import AnalysisHistoryComparison from "./AnalysisHistoryComparison.jsx";
 import "./AnalysisHistoryPanel.css";
 
 const QUERY_LIMIT = 80;
@@ -15,10 +16,11 @@ function visibleHistory(records, query, backend, origin) {
 }
 
 export default function AnalysisHistoryPanel(props) {
-  return <ProjectHistoryPanel key={props.history.projectId ?? ""} {...props} />;
+  const focusedComparisonRef = useRef(null);
+  return <ProjectHistoryPanel key={props.history.projectId ?? ""} {...props} focusedComparisonRef={focusedComparisonRef} />;
 }
 
-function ProjectHistoryPanel({ history, confirm, onRerun, nativeReady = false }) {
+function ProjectHistoryPanel({ history, confirm, onRerun, nativeReady = false, focusedComparisonRef }) {
   const [selectedId, setSelectedId] = useState(null), [error, setError] = useState("");
   const [query, setQuery] = useState("");
   const [backend, setBackend] = useState("");
@@ -36,13 +38,15 @@ function ProjectHistoryPanel({ history, confirm, onRerun, nativeReady = false })
   if (selectedId !== null && !selected) setSelectedId(null);
 
   useLayoutEffect(() => {
-    const previous = focusedResult.current;
-    if (!previous || previous.isConnected) return;
-    focusedResult.current = null;
-    const doc = previous.ownerDocument;
-    const search = searchInput.current;
-    if (search?.getClientRects().length && doc.activeElement === doc.body && !doc.querySelector("dialog[open]")) {
-      search.focus();
+    for (const focused of [focusedResult, focusedComparisonRef]) {
+      const previous = focused.current;
+      if (!previous || previous.isConnected) continue;
+      focused.current = null;
+      const doc = previous.ownerDocument;
+      const search = searchInput.current;
+      if (search?.getClientRects().length && doc.activeElement === doc.body && !doc.querySelector("dialog[open]")) {
+        search.focus();
+      }
     }
   });
 
@@ -64,9 +68,13 @@ function ProjectHistoryPanel({ history, confirm, onRerun, nativeReady = false })
   return <section className="analysis-history" aria-label="Analysis history" data-history-status={history.status} data-history-count={total} data-history-project={history.projectId ?? ""}
     onFocus={event => {
       focusedResult.current = event.target.closest(".analysis-history__list, article") ? event.target : null;
+      focusedComparisonRef.current = event.target.closest(".analysis-history__comparison-controls") ? event.target : null;
     }}
     onBlur={event => {
-      if (event.relatedTarget) focusedResult.current = null;
+      if (event.relatedTarget) {
+        focusedResult.current = null;
+        focusedComparisonRef.current = null;
+      }
     }}>
     <h3>Analysis history</h3>
     <p>Saved results are historical evidence. Inspecting them does not restore actions or replace the current graph or live result.</p>
@@ -118,6 +126,7 @@ function ProjectHistoryPanel({ history, confirm, onRerun, nativeReady = false })
       {selected.execution.backend === "CUDA_INCREMENTAL" && <p>To rerun a delta, recreate and review a current pending update. Historical update authority is never restored.</p>}
       <button className="hg-btn" type="button" disabled={!confirm} onClick={() => void remove({ kind: "delete", recordId: selected.recordId, recordSha256: selected.sha256 })}>Delete historical result…</button>
     </article>}
+    <AnalysisHistoryComparison projectId={history.projectId} status={history.status} records={history.records} visibleRows={rows} />
     <button className="hg-btn" type="button" disabled={!confirm || !history.records.length || history.status === "writing"} onClick={() => void remove({ kind: "clear" })}>Clear project analysis history…</button>
     <p className="analysis-history__note">Up to 24 results and 2 MiB per project; older results are evicted first. Replay protection covers 512 completed operations per project, then saving new history stops. Animation traces and pending operations are not archived. No analysis runs on Resume.</p>
   </section>;
