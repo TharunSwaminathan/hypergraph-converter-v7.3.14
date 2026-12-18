@@ -1,0 +1,154 @@
+{
+  "baseline": "06cc7e1104bc743cb15877c19315a7c21e133a09",
+  "mode": "READINESS / static source analysis",
+  "degree": "Already qualified in Scope 8E; unchanged functional behavior required.",
+  "families": [
+    {
+      "family": "Connected Components",
+      "id": "connected_components",
+      "schema": "algorithm components vertexToComponent count; components {id,vertices,size,color}; mapEntries",
+      "recorded": [
+        "count",
+        "components[].size",
+        "graphType, completion/ID/origin/preview/input digest"
+      ],
+      "derived": [
+        "vertex total = sum of sizes (requires verified partition) or mapEntries.length",
+        "max/min size (undefined for zero components)",
+        "distribution/histogram not recorded"
+      ],
+      "parameters": "startVertex=null, targetVertex=null (schema 92); no start/target",
+      "graph": "Both allowed types, CPU sees supplied hyperedge array; ignores weights/time for connectivity, 2-section snapshot. Independent sides with graph-type labels, no snapshot/membership equivalence.",
+      "unreachable": "No reachability parameter. Singleton membership component size 1. Vertex not in memberships absent; empty count 0; no largest/smallest.",
+      "provenance": "LOCAL vs IMPORTED / unverified; coherent shape and digest do not authenticate execution.",
+      "limits": "Sort by size then traversal ordering, IDs/colors assigned per run; no correspondence, no differences/ranking. Only first 12 recorded sizes per side with explicit omitted count.",
+      "ui": "Low/medium; clear single family chooser, independent textual size list",
+      "security": "Presentation-only coherence guard, bounded list, no schema or file changes.",
+      "qualification": "Moderate: two native families, coherent/contradictory sealed records, mixed graph types, empty/injected, isolated/native singleton, full scope 8E regressions.",
+      "disposition": "Recommend Scope 8F",
+      "sources": [
+        "src/algorithms/connectedComponents.js:15-44",
+        "src/graph/incidenceIndex.js:9-12,21-85",
+        "src/algorithms/traversal.js:57-74",
+        "src/persistence/analysisHistorySchema.js:10,87-93"
+      ]
+    },
+    {
+      "family": "Breadth-First Search",
+      "id": "bfs",
+      "schema": "algorithm startVertex visitOrder edgesUsed distances reached total",
+      "recorded": [
+        "startVertex",
+        "reached",
+        "total",
+        "distances map and visitOrder (do not show unbounded data)"
+      ],
+      "derived": [
+        "unreached = total - reached",
+        "reach fraction (undefined if total 0)",
+        "max finite distance or visitOrder length"
+      ],
+      "parameters": "Same start identity for like-for-like interpretation; differing starts only separate descriptive snapshots with explicit labels",
+      "graph": "Hyperedge-input 2-section; both graph types snapshots. Digest differs may encode changes in membership or ordering. Vertex names across inputs have no demonstrated shared identity.",
+      "unreachable": "Unvisited omitted from live distance map; schema permits Infinity marker; absent/Infinity must not be zero.",
+      "provenance": "Same validated recorded provenance; imported unverified",
+      "limits": "BFS distance is minimum hop count from selected start on that snapshot, not weighted cost; visit order depends on traversal order.",
+      "ui": "Medium; start and coverage labels, denominator/empty handling",
+      "security": "No vertex joins; bound text; display only start/reached/total initially. Keep history and algorithm schemas unchanged.",
+      "qualification": "Medium/high; distinct starts, unknown start, disconnected, varying size/graph type, digest/provenance, family switch; full regression",
+      "disposition": "Defer separate tranche",
+      "sources": [
+        "src/algorithms/bfs.js:12-24",
+        "src/algorithms/traversal.js:41-55,77-125,139-176",
+        "src/persistence/analysisHistorySchema.js:89-92"
+      ]
+    },
+    {
+      "family": "Depth-First Search",
+      "id": "dfs",
+      "schema": "algorithm startVertex visitOrder edgesUsed distances reached total",
+      "recorded": [
+        "startVertex",
+        "reached",
+        "total",
+        "distances map and visitOrder (do not show unbounded data)"
+      ],
+      "derived": [
+        "unreached = total - reached",
+        "reach fraction (undefined if total 0)",
+        "max finite distance or visitOrder length"
+      ],
+      "parameters": "Same start identity for like-for-like interpretation; differing starts only separate descriptive snapshots with explicit labels",
+      "graph": "Hyperedge-input 2-section; both graph types snapshots. Digest differs may encode changes in membership or ordering. Vertex names across inputs have no demonstrated shared identity.",
+      "unreachable": "Unvisited omitted from live distance map; schema permits Infinity marker; absent/Infinity must not be zero.",
+      "provenance": "Same validated recorded provenance; imported unverified",
+      "limits": "DFS tree depth is not shortest-path distance; traversal order depends on membership order. No per-vertex mapping.",
+      "ui": "Medium; start and coverage labels, denominator/empty handling",
+      "security": "No vertex joins; bound text; display only start/reached/total initially. Keep history and algorithm schemas unchanged.",
+      "qualification": "Medium/high; distinct starts, unknown start, disconnected, varying size/graph type, digest/provenance, family switch; full regression",
+      "disposition": "Defer separate tranche",
+      "sources": [
+        "src/algorithms/dfs.js:12-24",
+        "src/algorithms/traversal.js:41-55,77-125,139-176",
+        "src/persistence/analysisHistorySchema.js:89-92"
+      ]
+    },
+    {
+      "family": "Shortest Path (Dijkstra)",
+      "id": "shortest_path",
+      "schema": "algorithm startVertex targetVertex distances previous path reachable edgesUsed warnings",
+      "recorded": [
+        "startVertex",
+        "targetVertex",
+        "reachable",
+        "target distance from saved distances map if present",
+        "path, warnings (bounded, not proposed)"
+      ],
+      "derived": [
+        "hop count = max(path.length-1,0) only reachable",
+        "finite distance summaries, no arbitrary zero"
+      ],
+      "parameters": "Same start AND target require explicit comparison policy; both recorded.",
+      "graph": "Weighted two-section using minimum shared hyperedge weight and default 1; input digest includes recorded input bytes, not current weighted graph authentication.",
+      "unreachable": "reachable false, absent distance or {number:Infinity} display Unreachable/Unavailable, never zero. Algorithm supports null target but schema requires boolean reachable; current UI selects target.",
+      "provenance": "Local or imported/unverified",
+      "limits": "Do not equate path length and weighted cost or infer path correspondence. No comparison if parameters incompatible until policy agreed.",
+      "ui": "High; target absent/unknown, warnings and weighted interpretation",
+      "security": "No graph reconstruction or route execution; validate saved target map semantics, bounded user-controlled text.",
+      "qualification": "High: reachability, target=start, weights/default/warnings, invalid target, Infinity, import, differing parameters, no navigation/execution",
+      "disposition": "Defer",
+      "sources": [
+        "src/algorithms/shortestPath.js:25-68,140-162,165-196",
+        "src/algorithms/registry.js:40-48",
+        "src/persistence/analysisHistorySchema.js:89-92"
+      ]
+    },
+    {
+      "family": "K-Core Decomposition",
+      "id": "k_core",
+      "schema": "algorithm status coreness degeneracy peelOrder cores usage limits; core entries k vertices size",
+      "recorded": [
+        "degeneracy",
+        "core groups k and size",
+        "usage.vertices (and other usage/limits), status"
+      ],
+      "derived": [
+        "max/sorted shell sizes, cumulative k-core population from exact-corenness shells; not directly recorded as cumulative"
+      ],
+      "parameters": "Null start/target; compare only computed outcomes; recorded resource limits/usage differ",
+      "graph": "Uses projected neighbor sets on 2-section, not incidence degree; both graph types snapshots.",
+      "unreachable": "Over-budget outcome not archived; no missing values coerced to zero. Empty computed result may degeneracy 0, no cores.",
+      "provenance": "Local or imported/unverified",
+      "limits": "Exact k-shell group sizes are not cumulative k-core sizes; degeneracy not ranking. ElapsedMs/usage unsuitable as benchmark across machines.",
+      "ui": "Medium/high; bounded shell labels and semantics",
+      "security": "Preserve resource limits, no rerun or reproject; comparison-only checks for group consistency if needed.",
+      "qualification": "High: over-budget exclusion, exact shell semantics, resource limits, group consistency, zero, large bound, native and import",
+      "disposition": "Defer",
+      "sources": [
+        "src/algorithms/kCore.js:20-66,74-125,148-169",
+        "src/persistence/analysisHistorySchema.js:46-47,96-97",
+        "src/algorithms/registry.js:57-65"
+      ]
+    }
+  ]
+}
