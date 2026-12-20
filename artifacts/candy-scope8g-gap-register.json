@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "phase": "Scope 8G Phase A readiness",
+  "baseline": "46fc6fa058488120556de580e9c52311f89466a6",
+  "tree": "31608528f0ecd3fc481e6b044948b8d58368a4d2",
+  "classificationNote": "Source-established omissions in the shared historical validator are prospective comparison risks because current product does not compare BFS. No executed product defect or security finding is claimed. All proposed mitigations and tests remain pending.",
+  "rows": [
+    {
+      "id": "G01",
+      "concern": "Family eligibility",
+      "classification": "Existing protection",
+      "source": "AnalysisHistoryComparison.jsx:6–8,170–195,251–285",
+      "current": "Only Degree and CC are selectable. Exact owner, canonical/visible ID/SHA and family match.",
+      "proposed": "Add only BFS as third supported choice; preserve existing exact predicates and exclude DFS/shortest/core/motif.",
+      "gates": "Q01,Q02",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G02",
+      "concern": "Owner and duplicate identities",
+      "classification": "Existing protection",
+      "source": "AnalysisHistoryComparison.jsx:141–195; analysisHistorySchema.js:117–124",
+      "current": "Duplicate IDs in either supplied collection are ambiguous, including inactive-family duplicates. Owner and canonical versus visible SHA are checked.",
+      "proposed": "BFS must use the same ambiguity rule and read canonical data exclusively.",
+      "gates": "Q01,Q05,Q11",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G03",
+      "concern": "Root presence/type/parameter agreement",
+      "classification": "Prospective implementation risk",
+      "source": "useAlgorithms.js:33–36,75–90; analysisHistorySchema.js:84,90",
+      "current": "Ordinary root selected from current input; generic validation allows null or blank paired root and only tests equality. A stored record may pass the existing shape test without a meaningful BFS origin.",
+      "proposed": "BFS exact nonblank string, parameter/data equality, start <=512 and existing text rule, no coercion, target null, first visit is root.",
+      "gates": "Q01,Q03,Q11",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G04",
+      "concern": "Duplicate and malformed visit identifiers",
+      "classification": "Prospective implementation risk",
+      "source": "traversal.js:84–101; analysisHistorySchema.js:88–91",
+      "current": "Producer visits one time; schema validates strings but does not require nonblank or uniqueness.",
+      "proposed": "Dense ordered nonblank canonical string set, reject repeats and unsupported types. Preserve exact strings including meaningful whitespace.",
+      "gates": "Q03,Q11",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G05",
+      "concern": "Stored count validity",
+      "classification": "Existing protection",
+      "source": "bfs.js:22–23; analysisHistorySchema.js:91",
+      "current": "reached,total safe nonnegative integers, reached<=total and reached==visitOrder.length upstream. Doesn't prove input inventory or membership.",
+      "proposed": "Retain those checks for comparison; positive-root policy, no invented count; total can be larger than reachable array limit.",
+      "gates": "Q03",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G06",
+      "concern": "Distance map shape and duplicate keys",
+      "classification": "Existing protection",
+      "source": "analysisHistorySchema.js:87–90",
+      "current": "Serialized mapEntries key strings, pairs length two, unique keys checked.",
+      "proposed": "Descriptor-first dense plain structure and exact shape in BFS guard. Revalidate controlled injections.",
+      "gates": "Q03,Q11",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G07",
+      "concern": "Distance type, range and Infinity",
+      "classification": "Prospective implementation risk",
+      "source": "traversal.js:84,98; analysisHistorySchema.js:90",
+      "current": "Shared historical validator accepts finite nonnegative fractional numbers and the encoded Infinity sentinel. Producer BFS emits finite integer unit-step distances only.",
+      "proposed": "Require safe integers 0..reached-1, reject fractional, Infinity, NaN, negative, unsafe values and encoded nonfinite values. Preserve valid zero.",
+      "gates": "Q03,Q11",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G08",
+      "concern": "Distance key coverage / missing or extra",
+      "classification": "Prospective implementation risk",
+      "source": "bfs.js:18–20; analysisHistorySchema.js:87–91",
+      "current": "Upstream unique keys do not prove key set equals visitOrder.",
+      "proposed": "Require exact key set and cardinality. Map order not a correspondence contract; look up only within same record.",
+      "gates": "Q03,Q11",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G09",
+      "concern": "Unique root distance zero and level ordering",
+      "classification": "Prospective implementation risk",
+      "source": "traversal.js:81–105; analysisHistorySchema.js:90–91",
+      "current": "Schema does not require root zero, other distances positive or nondecreasing queue visitation levels.",
+      "proposed": "Start first/root zero only, distances nondecreasing over visitOrder. No fabricated distances.",
+      "gates": "Q03",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G10",
+      "concern": "Discovery edge shape",
+      "classification": "Existing protection",
+      "source": "analysisHistorySchema.js:90",
+      "current": "edgesUsed array exact from/to string pair; not a separate predecessor map.",
+      "proposed": "Validate dense plain structure and endpoints without rendering edges or creating a graph.",
+      "gates": "Q03",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G11",
+      "concern": "Parent/child consistency, cycles",
+      "classification": "Prospective implementation risk",
+      "source": "traversal.js:95–101; analysisHistorySchema.js:90",
+      "current": "Upstream shape checks admit missing/extra discovery edges, duplicate child, self-edge, wrong distance step or unvisited endpoint.",
+      "proposed": "Exactly reached-1 edges, each non-start child once, root never child, both endpoints visited, parent earlier and one level lower. No need to require edge-array order; no cross-record joins.",
+      "gates": "Q03,Q11",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G12",
+      "concern": "Empty/absent-root outcome",
+      "classification": "Qualification obligation",
+      "source": "traversal.js:45–48; useAlgorithms.js:75–80; analysisHistorySchema.js:90–91",
+      "current": "Pure traversal on absent root returns empty; native UI blocks missing-start/empty input. Existing schema does not distinguish root absence or a synthetic zero-count record.",
+      "proposed": "Propose zero reached ineligible for BFS comparison, preserve inspection. Verify synthetic zero/empty and upstream admitted/rejected cases. Do not claim native empty Run success.",
+      "gates": "Q03,Q04",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G13",
+      "concern": "Singleton and disconnected membership",
+      "classification": "Qualification obligation",
+      "source": "incidenceIndex.js:53–62; traversal.js:81–125; bfs.js:22–23",
+      "current": "Single root can reach one at zero with no edges; disconnected reach subset can be smaller than total. No persisted unreachable names.",
+      "proposed": "Native singleton and disconnected generated cases, total>reached, labels and zero distance, both graph types.",
+      "gates": "Q03,Q04",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G14",
+      "concern": "Sparse arrays and injected exotic data",
+      "classification": "Existing protection",
+      "source": "storageSafety.js:22–58; analysisHistorySchema.js:25–55,73; AnalysisHistoryComparison.jsx:30–70",
+      "current": "Capture rejects sparse/accessor data and read applies bounded copy. Existing CC presentation has descriptor-first guards. Generic storage read shape is not a guarantee for controlled props.",
+      "proposed": "Extend bounded presentation guard to BFS, not Degree. Check dense lists/pairs, unsafe keys, plain prototypes, cycles/accessors and failed reflection. Separate upstream rejection from injected comparison case.",
+      "gates": "Q01,Q03,Q11",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G15",
+      "concern": "Resource exhaustion",
+      "classification": "Prospective implementation risk",
+      "source": "analysisHistorySchema.js:8,26,73,109–117; AnalysisHistoryComparison.jsx:30–70,141–195",
+      "current": "24 records, 256 KiB each, 2 MiB project; read depth20/nodes30k/array10k/string60k, envelope depth22/nodes50k. Data can be large within limits.",
+      "proposed": "Linear Set/Map bounded validation per eligible record, eligible subset bounds, bounded display first 12 and explicit omission; no serialization of hostile objects, no get/accessor invocation. Do not cap total by reach or use capture limits.",
+      "gates": "Q03,Q07,Q11",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G16",
+      "concern": "Import and provenance",
+      "classification": "Existing protection",
+      "source": "analysisHistoryPortability.js:36–69,83–96; workspacePortability.js:135–138,169; analysisHistorySchema.js:126–136",
+      "current": "Validates digest/owner and rebases onto local project with new IDs and IMPORTED; checks integrity, not truth of execution.",
+      "proposed": "Keep imported/unverified label. Same structural guard for local and imported. Correctly resealed hostile fixture is integrity-valid but not necessarily coherent.",
+      "gates": "Q01,Q03,Q04,Q11",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G17",
+      "concern": "Input digest, graph type, preview",
+      "classification": "Existing protection",
+      "source": "analysisHistorySchema.js:62–65,77–78,144; App.jsx:3245–3251,3753–3755; AnalysisHistoryComparison.jsx:227–247",
+      "current": "Recorded input SHA relates to supplied hyperedges; graph type and preview independent. Existing digest Match/Differ/Unavailable warns about authorship and execution.",
+      "proposed": "Show both graph types/preview and recorded digest comparison with unchanged warning. No new inference from equality.",
+      "gates": "Q03,Q04",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G18",
+      "concern": "Same/different roots",
+      "classification": "Qualification obligation",
+      "source": "bfs.js:5–7,17; traversal.js:81–125",
+      "current": "Every recorded distance relative to own start; different start roots legitimate. Same string cannot prove cross-graph identity.",
+      "proposed": "Propose allow both and explicit side-specific origin. Keep read-only descriptive. No pairing labels, differences, ratios or ranking.",
+      "gates": "Q03,Q04",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G19",
+      "concern": "Presentation of labels and traversal order",
+      "classification": "Prospective implementation risk",
+      "source": "graphIdentifiers.js:14–34; analysisHistorySchema.js:73,84,88; AnalysisHistoryComparison.jsx:227–247",
+      "current": "Identifiers can contain Unicode and unusual whitespace; visited values not limited by parameter text bound. Stored order can be long.",
+      "proposed": "Use React text only, bidi isolation and visible escapes for misleading controls/whitespace as approved. Bounded first 12 independent (label, recorded distance) entries, explicit omitted count and any label abbreviation. Full root without silent truncation; ordinary inspector retained.",
+      "gates": "Q03,Q07,Q11",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G20",
+      "concern": "Cross-snapshot scientific correspondence",
+      "classification": "Prospective implementation risk",
+      "source": "traversal.js:179–200; historyCompletionRecord:138–147",
+      "current": "No persistent vertex identity or temporal lineage; producer uses lexicographic neighbor tie order. Digests are recorded input identity, not provenance authenticity.",
+      "proposed": "No side-by-side vertex joins, apparent row alignment, graph equivalence, relationship/lineage inference or derived ranking.",
+      "gates": "Q03,Q11",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G21",
+      "concern": "Transient selection and invalidation",
+      "classification": "Existing protection",
+      "source": "AnalysisHistoryComparison.jsx:251–285",
+      "current": "Owner/family/ready/eligible tuples define context; reset pair before commit. Filters with same set retain; obsolete pair cannot resurrect.",
+      "proposed": "Preserve behavior across all three families, A/B/A and repeated switching, owner reload, add/remove/replace, duplicate inactive collision, ineligible changes.",
+      "gates": "Q01,Q02,Q04",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G22",
+      "concern": "Cross-tab stale snapshot limitations",
+      "classification": "Existing protection",
+      "source": "workspaceResumeCoordinator.js:101–106,129–135; useAnalysisHistory.js:4–15; analysisHistoryCoordinator.js:20–44",
+      "current": "Last ready snapshot may remain readable while owner warning stale. Completion/review guarded, no automatic current-snapshot authority granted.",
+      "proposed": "Preserve warning and last-supplied snapshot semantics, invalidate when nonready or actual change arrives. Native two tabs deletion/eviction/reload and stale writes.",
+      "gates": "Q05,Q06",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G23",
+      "concern": "Delete/rerun/authority isolation",
+      "classification": "Existing protection",
+      "source": "AnalysisHistoryPanel.jsx:59–80,116–130; App.jsx:3824–3830; projectSession.js:43–66; projectStore.js:258–303",
+      "current": "Separate explicit review, exact record SHA, current input and transactional owner CAS. Comparison four data props only.",
+      "proposed": "No new read/write, execute, network, graph, Assistant or model authority. Positive controls explicit Run/rerun/review/delete/clear to prove instrumentation.",
+      "gates": "Q06,Q08,Q11",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G24",
+      "concern": "Native accessibility and focus",
+      "classification": "Qualification obligation",
+      "source": "AnalysisHistoryPanel.jsx:40–51,69–78,129; AnalysisHistoryComparison.jsx:289–324; AnalysisHistoryPanel.css: comparison rules",
+      "current": "Existing labelled group, status region, semantic table and parent focus recovery. Three choices and added labels may affect wrapping.",
+      "proposed": "Native full AX tree with IDs/relationships, keyboard all radios/A/B/Clear, search focus fallback, dialog focus, narrow/200% geometry and complementary nonblank captures.",
+      "gates": "Q07",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G25",
+      "concern": "Preserve Degree and CC G05",
+      "classification": "Existing protection",
+      "source": "AnalysisHistoryComparison.jsx:30–138,155–168,198–225; tests/candy-scope8e-history-comparison.test.mjs and candy-scope8f-history-comparison.test.mjs",
+      "current": "Current exact predicates, bounded CC checks and list/metadata outputs already qualified.",
+      "proposed": "Keep behavior, including controlled fixtures; no generalized refactor that changes accepted inputs. Run all original and new tests and native regressions.",
+      "gates": "Q01–Q11",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G26",
+      "concern": "Production and dev advisories",
+      "classification": "Qualification obligation",
+      "source": "Scope 8F exact-sha qualification results audit receipt",
+      "current": "Prior qualification zero production and nine development-only advisories. No fresh readiness audit.",
+      "proposed": "Later repeat prod/full audit and classify installed tree. Separate authorization for dependency-maintenance scope.",
+      "gates": "Q09,Q10,Q11",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G27",
+      "concern": "Exact four-path boundary",
+      "classification": "Qualification obligation",
+      "source": "Qualified tree and protected-history JSON 1453 entries; two modify paths exist, two additions absent",
+      "current": "The four-data-prop path has enough retained fields. 1451 proposed protected existing entries.",
+      "proposed": "Freeze only upon authorization. Any fifth path requires separate review; verify canonical bytes and protected modes.",
+      "gates": "Q09,Q12,Q13,Q14",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G28",
+      "concern": "Zero trust escalation and security review",
+      "classification": "Qualification obligation",
+      "source": "analysisHistorySchema.js:19–23,72–105; portability and owner paths",
+      "current": "Storage sensitivity screening and digest/owner checks already exist. New display of imports may add text risk.",
+      "proposed": "Scoped review of all rows, safe rendering and zero unresolved production Critical/High/Medium. Automated seal NOT RUN / NOT CLAIMED; no live CUDA claim.",
+      "gates": "Q11",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G29",
+      "concern": "Model continuity",
+      "classification": "Qualification obligation",
+      "source": "App.jsx:3753–3755; comparison four data-only props",
+      "current": "No model or Assistant access in component. Prior continuity is historical.",
+      "proposed": "Isolated real qwen3:8b explicit request with restored synthetic memory and delayed real delivery, durable reconnect OFF, no chosen identity/labels or extra request.",
+      "gates": "Q08",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    },
+    {
+      "id": "G30",
+      "concern": "Promotion and historical receipts",
+      "classification": "Qualification obligation",
+      "source": "Scope 8F promotion and exact-SHA protected receipts",
+      "current": "Verified baseline sync and current readiness identities; no Scope 8G candidate or PR.",
+      "proposed": "Separate permissions for candidate/CI/package/promotion. Preserve failed Scope 8B and all prior attempts and historical evidence.",
+      "gates": "Q12,Q13,Q14",
+      "status": "READINESS OBSERVATION / QUALIFICATION NOT EXECUTED"
+    }
+  ],
+  "unresolvedDecisions": [
+    "Approve differing recorded roots as descriptive comparison.",
+    "Approve first 12 visit entries with recorded per-record distance and explicit omitted count; no derived metrics or predecessor display.",
+    "Approve comparison-only positive-root rule excluding reached=0 but preserving inspection.",
+    "Approve visible escaping/bidi isolation and bounded text preview for labels while preserving exact stored identity.",
+    "Approve BFS consistency requirements and the four-path boundary."
+  ]
+}

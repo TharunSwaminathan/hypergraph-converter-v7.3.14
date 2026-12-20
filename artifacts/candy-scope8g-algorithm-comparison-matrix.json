@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "baseline": "46fc6fa058488120556de580e9c52311f89466a6",
+  "tree": "31608528f0ecd3fc481e6b044948b8d58368a4d2",
+  "mode": "Phase A source-derived analysis only",
+  "representation": {
+    "recordSchema": 1,
+    "payloadSchema": 1,
+    "payloadKind": "CPU_OUTCOME",
+    "algorithm": "bfs",
+    "retainedDataKeys": [
+      "algorithm",
+      "startVertex",
+      "visitOrder",
+      "edgesUsed",
+      "distances",
+      "reached",
+      "total"
+    ],
+    "liveOnly": [
+      "steps"
+    ],
+    "serializedMap": "{mapEntries:[[vertex,distance], ...]}",
+    "noNamedPredecessorMap": true,
+    "source": [
+      "src/algorithms/bfs.js:12–24",
+      "src/persistence/analysisHistorySchema.js:8–10,25–55,83–91,138–147"
+    ]
+  },
+  "families": [
+    {
+      "algorithm": "degree_distribution",
+      "history": "retained schema v1",
+      "scope": "QUALIFIED Scope 8E; preserve default, exact predicate and count/min/max/avg"
+    },
+    {
+      "algorithm": "connected_components",
+      "history": "retained schema v1",
+      "scope": "QUALIFIED Scope 8F; preserve G05, count, first 12 saved sizes, omission, graph type and metadata"
+    },
+    {
+      "algorithm": "bfs",
+      "history": "retained schema v1",
+      "scope": "PROPOSED Scope 8G; third and only additional family"
+    },
+    {
+      "algorithm": "dfs",
+      "history": "retained schema v1",
+      "scope": "EXCLUDED"
+    },
+    {
+      "algorithm": "shortest_path",
+      "history": "retained schema v1",
+      "scope": "EXCLUDED"
+    },
+    {
+      "algorithm": "k_core",
+      "history": "retained schema v1",
+      "scope": "EXCLUDED"
+    },
+    {
+      "algorithm": "HYPERGRAPH_3EDGE_MOTIF_COUNT",
+      "history": "retained native motif/delta",
+      "scope": "EXCLUDED; CUDA boundaries preserved"
+    }
+  ],
+  "fields": [
+    {
+      "field": "Start vertex",
+      "source": "data.startVertex and parameters.startVertex",
+      "classification": "Recorded but requiring additional consistency validation",
+      "semantics": "Both must equal exact nonblank string root, target null; validate start appears first and at 0.",
+      "proposal": "Display full recorded root per result; safe text and meaningful whitespace."
+    },
+    {
+      "field": "Visited vertices",
+      "source": "data.visitOrder",
+      "classification": "Recorded but requiring additional consistency validation",
+      "semantics": "Ordered list doubles as the visited set once uniqueness, nonblank strings and map agreement are established.",
+      "proposal": "First 12 independent entries, explicit omitted count."
+    },
+    {
+      "field": "Traversal order",
+      "source": "data.visitOrder",
+      "classification": "Recorded but requiring additional consistency validation",
+      "semantics": "Producer FIFO discovery/dequeue yields one visit per vertex, nondecreasing distance. Stored order is preserved.",
+      "proposal": "Do not sort or align by other side."
+    },
+    {
+      "field": "Distance mapping",
+      "source": "data.distances.mapEntries",
+      "classification": "Recorded but requiring additional consistency validation",
+      "semantics": "Map serialization retains keys and values. Guard unique exact visited key coverage, safe integer steps, root zero, level order.",
+      "proposal": "Within-record lookup for each displayed visit; no cross-record join."
+    },
+    {
+      "field": "Recorded distance per visited vertex",
+      "source": "data.distances.mapEntries entry value",
+      "classification": "Recorded but requiring additional consistency validation",
+      "semantics": "Unit co-membership hops relative to recorded root. The shared validator accepts fractional and Infinity sentinel which BFS producer does not emit.",
+      "proposal": "Show exact safe integer with side-relative semantics including zero."
+    },
+    {
+      "field": "Predecessor mapping",
+      "source": "No previous field for BFS; data.edgesUsed stores from/to discovery edges",
+      "classification": "Derived from recorded values",
+      "semantics": "Can derive a predecessor relation after validating exactly one parent for each non-root visited vertex. No independent previous Map as present for shortest_path.",
+      "proposal": "Validate edge coherence only; defer predecessor presentation."
+    },
+    {
+      "field": "Discovery edges",
+      "source": "data.edgesUsed",
+      "classification": "Recorded but requiring additional consistency validation",
+      "semantics": "Array of discovery-edge from/to pairs; not all graph edges, not a stored adjacency. Validate root/tree/cardinality/levels/endpoints.",
+      "proposal": "No edge list rendering or graph reconstruction."
+    },
+    {
+      "field": "Reached count",
+      "source": "data.reached",
+      "classification": "Directly recorded",
+      "semantics": "Producer visitOrder.length; existing schema validates safe nonnegative integer, length equality and <= total. Proposed guard further checks visit uniqueness.",
+      "proposal": "Display numeric count exactly, require positive root for comparison."
+    },
+    {
+      "field": "Total membership vertices",
+      "source": "data.total",
+      "classification": "Directly recorded",
+      "semantics": "Producer incidence index.vertices.length. Existing safe integer count, includes other components in input memberships. No complete vertex set persists.",
+      "proposal": "Display exact count; do not claim current graph or count of vertices outside memberships."
+    },
+    {
+      "field": "Unreachable count",
+      "source": "data.total minus data.reached",
+      "classification": "Derived from recorded values",
+      "semantics": "Only arithmetic over internally coherent counts, no list of unreachable vertices; absent-root pure traversal is ambiguous.",
+      "proposal": "Defer derived metrics, including unreachable count and ratios."
+    },
+    {
+      "field": "Unreachable vertex identifiers",
+      "source": "Absent",
+      "classification": "Not available in retained results",
+      "semantics": "No full membership inventory or list for unreachable vertices. No lookup of active graph.",
+      "proposal": "Exclude."
+    },
+    {
+      "field": "Animation steps / frontier / discovery timeline",
+      "source": "steps exists live only and is excluded by cpuKeys",
+      "classification": "Not available in retained results",
+      "semantics": "No persisted step trace, visited-at-step or animation progress.",
+      "proposal": "Exclude."
+    },
+    {
+      "field": "Maximum/mean distance or levels histogram",
+      "source": "Not stored",
+      "classification": "Derived from recorded values",
+      "semantics": "Could be computed within one record, but not requested and may convey misleading ranking.",
+      "proposal": "Exclude derivatives, differences, ratios and ranking."
+    },
+    {
+      "field": "Cross-snapshot identity or per-vertex correspondence",
+      "source": "No durable vertex identity or mapping",
+      "classification": "Unsuitable for safe comparison",
+      "semantics": "Equal textual labels or visit positions are not proof of same vertex across graph snapshots.",
+      "proposal": "Exclude joins, rankings, graph equivalence and inferred path or change lineage."
+    },
+    {
+      "field": "Completion time",
+      "source": "completedAt",
+      "classification": "Directly recorded",
+      "semantics": "ISO timestamp with chronology validation in upstream schema.",
+      "proposal": "Show recorded completion time as-is."
+    },
+    {
+      "field": "Record identifier",
+      "source": "recordId and sha256",
+      "classification": "Directly recorded",
+      "semantics": "Full local UUID and canonical record digest select the same record. Imported ID is rebased to local record identity.",
+      "proposal": "Show complete local ID; selection is exact tuple, no prefix-only identity."
+    },
+    {
+      "field": "Recorded input digest",
+      "source": "input.contentSha256",
+      "classification": "Directly recorded",
+      "semantics": "Source digest of bounded hyperedges; comparison can derive Match/Differ/Unavailable using stored valid lowercase SHA values.",
+      "proposal": "Retain warning that equality is about recorded input bytes only."
+    },
+    {
+      "field": "Graph type",
+      "source": "input.graphType",
+      "classification": "Directly recorded",
+      "semantics": "Hypergraph or DynamicHypergraph; same CPU static membership snapshot semantics, no temporal path claims.",
+      "proposal": "Show explicit type for each side."
+    },
+    {
+      "field": "Preview status",
+      "source": "input.preview",
+      "classification": "Directly recorded",
+      "semantics": "True when batch preview or unsaved at capture from app context.",
+      "proposal": "Show yes/no."
+    },
+    {
+      "field": "Local or imported origin",
+      "source": "provenance.origin",
+      "classification": "Directly recorded",
+      "semantics": "LOCAL or IMPORTED, import rebasing resets local identity and retains source metadata. No authorship proof.",
+      "proposal": "Show Local or Imported / unverified."
+    },
+    {
+      "field": "Current graph / rerun authority",
+      "source": "Absent as authority",
+      "classification": "Unsuitable for safe comparison",
+      "semantics": "Historical input digest and root are evidence, not permission to execute or mutate current state.",
+      "proposal": "Existing separately confirmed/current-input guarded rerun only."
+    }
+  ],
+  "startPolicyAlternatives": [
+    {
+      "policy": "Same recorded root only",
+      "benefit": "Fewer superficially incomparable origin labels",
+      "limitation": "Hides valid independent evidence and equal labels still do not prove same vertex or graph",
+      "recommendation": "Do not adopt as mandatory eligibility predicate"
+    },
+    {
+      "policy": "Different or equal recorded roots allowed",
+      "benefit": "Descriptive comparison of independently recorded traversal observations, without false matching",
+      "limitation": "All counts/order/distances relative to own recorded input and root, no numerical delta or per-vertex join",
+      "recommendation": "Recommended subject to contract freeze"
+    }
+  ],
+  "comparisonProvenance": "Historical input digest match cannot establish current graph equivalence, authorship, execution or action authority",
+  "qualification": "NOT EXECUTED"
+}
