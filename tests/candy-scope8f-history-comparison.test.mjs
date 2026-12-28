@@ -116,7 +116,7 @@ try {
   await run("native radio structure, exact families, default Degree and unchanged numeric semantics", async () => {
     await render();
     assert.equal(family(), "degree_distribution");
-    assert.deepEqual(radios().map(node => node.value), ["degree_distribution", "connected_components"]);
+    assert.deepEqual(radios().map(node => node.value), ["degree_distribution", "connected_components", "bfs"]);
     assert.equal(radios()[0].name, radios()[1].name);
     assert.equal(region().querySelector("legend").textContent, "Comparison algorithm");
     assert.equal(region().querySelector("h4").textContent, "Compare Degree Distribution results");
@@ -367,7 +367,7 @@ try {
       const commits = [];
       await render({ status: pending }, commits);
       assert(commits.length && commits.every(value => !value.table && !value.choices.length));
-      assert.equal(radios().length, 2); assert.equal(family(), "connected_components");
+      assert.equal(radios().length, 3); assert.equal(family(), "connected_components");
       assert.match(status(), /not ready/);
       await render(); cleared(); await pair();
     }
@@ -433,7 +433,7 @@ try {
     cleared(); assert.equal(document.activeElement, selected);
     await pair();
     await panel({ status: "writing", records: [first, second, degreeA, degreeB] });
-    cleared(); assert.equal(selected.isConnected, false); assert.equal(document.activeElement, search()); assert.equal(radios().length, 2);
+    cleared(); assert.equal(selected.isConnected, false); assert.equal(document.activeElement, search()); assert.equal(radios().length, 3);
     await panel(); cleared(); await pair();
     await query("missing"); cleared(); await query("connected"); cleared();
     await pair(); await click([...host.querySelectorAll(".analysis-history__list button")].at(-1));
