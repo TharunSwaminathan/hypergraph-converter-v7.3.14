@@ -62,10 +62,10 @@ try {
   assert.ok(canvas);
 
   // Ring selection and node-over-ring priority remain intact.
-  await mouse(canvas, "mousedown", 656.8, 260, 1, act);
-  await mouse(canvas, "mouseup", 656.8, 260, 0, act);
+  await mouse(canvas, "mousedown", 514.4, 145.6, 1, act);
+  await mouse(canvas, "mouseup", 514.4, 145.6, 0, act);
   drainFrames();
-  assert.match(bodyText(), /Selected\s*h0/, "ring selection remains wired");
+  assert.match(bodyText(), /Selected\s*h0/, "tube selection remains wired");
   const selectionNode = latestNode(4, 0);
   await mouse(canvas, "mousedown", selectionNode.x, selectionNode.y, 1, act);
   await mouse(canvas, "mouseup", selectionNode.x, selectionNode.y, 0, act);

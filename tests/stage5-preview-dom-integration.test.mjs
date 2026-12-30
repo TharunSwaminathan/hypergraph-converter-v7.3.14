@@ -60,11 +60,11 @@ try {
   assert.equal(canvas.height, 1_040);
   assert.match(text(), /Graph Preview/);
 
-  await mouseDown(canvas, 656.8, 260, act);
-  assert.match(text(), /Selected\s*h0/, "ring click must select the hyperedge");
+  await mouseDown(canvas, 514.4, 145.6, act);
+  assert.match(text(), /Selected\s*h0/, "tube click must select the hyperedge");
   const initialNodeA = latestNode(drawProbe, 4, 0);
   await mouseDown(canvas, initialNodeA.x, initialNodeA.y, act);
-  assert.match(text(), /Selected\s*a/, "node click has priority over ring selection");
+  assert.match(text(), /Selected\s*a/, "node click has priority over tube selection");
   const draggedNodeA = { x: initialNodeA.x + 100, y: initialNodeA.y + 80 };
   await mouseMove(canvas, draggedNodeA.x, draggedNodeA.y, act);
   flushFrames(rafCallbacks, 1);
@@ -128,7 +128,7 @@ try {
   await act(async () => { button("Line Graph").click(); });
   assert.match(text(), /edges=co-membership/);
   await act(async () => { button("Hypergraph").click(); });
-  assert.match(text(), /rings=hyperedges/);
+  assert.match(text(), /tubes=hyperedges/);
 
   await render({
     controlledLayout: "grid",
